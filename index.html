@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İSTÜN IEEE CyberSEC</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Yazı alanı */
+    .title {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: #00ffea;
+        font-size: 40px;
+        text-shadow: 0 0 15px #00fff2;
+        z-index: 10;
+    }
+
+    .subtitle {
+        margin-top: 20px;
+        font-size: 30px;
+        color: #00ffee;
+        text-shadow: 0 0 12px #00eaff;
+    }
+
+    /* WhatsApp Neon Buton */
+    .whatsapp-btn {
+        position: absolute;
+        top: 65%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 15px 40px;
+        font-size: 24px;
+        color: white;
+        background: rgba(0, 255, 200, 0.1);
+        border: 2px solid #00ffee;
+        border-radius: 12px;
+        text-decoration: none;
+        text-shadow: 0 0 8px #00fff2;
+        box-shadow: 0 0 20px #00fff2;
+        transition: 0.25s;
+        z-index: 20;
+    }
+
+    .whatsapp-btn:hover {
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 0 0 40px #00fff2, 0 0 80px #00fff2;
+    }
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- Yazılar -->
+<div class="title">
+    İSTÜN IEEE CyberSEC<br>
+    <div class="subtitle">KULÜBÜMÜZE HOŞGELDİN</div>
+</div>
+
+<!-- WhatsApp Butonu -->
+<a class="whatsapp-btn" href="https://chat.whatsapp.com/Cza9U7I9YVd7nvr3THFa8w" target="_blank">
+    WhatsApp Grubuna Katıl
+</a>
+
+<script>
+// MATRIX CODE EFFECT
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+let chars = "01#@Ξ░▓█$%&*+=-";
+chars = chars.split("");
+
+let fontSize = 18;
+let columns = canvas.width / fontSize;
+let drops = [];
+
+for (let x = 0; x < columns; x++) drops[x] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ffea";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        let text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.95) {
+            drops[i] = 0;
+        }
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 40);
+
+// Resize
+window.addEventListener("resize", () => {
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+});
+</script>
+
+</body>
+</html>
